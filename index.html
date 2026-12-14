@@ -406,11 +406,11 @@ $('plx').innerHTML=Q.map(q=>`<option value="${q}">`).join('');
 $('plq').innerHTML=Q.slice(0,9).map(q=>`<button type="button" class="chip q">${q}</button>`).join('');
 $('plq').onclick=e=>{if(e.target.classList.contains('q')){$('plw').value=e.target.textContent;$('plt').focus()}};
 const DAYS=['Vrijdag','Zaterdag','Zondag'];
-const PRINZ=`<div class="fixd"><p class="when">Avond · gereserveerd door Jasper</p><h4>Eten bij Brauhaus Zum Prinzen</h4><p>Alter Markt 20–22, midden in de Altstadt. Ongeveer 20 minuten lopen vanaf het hostel, en je zit meteen op Heinzels Wintermärchen.</p><a class="btn" href="https://www.zum-prinzen.com">Website en menukaart</a><p class="fl"><a href="https://www.speisekarte.de/k%C3%B6ln/restaurant/brauhaus_zum_prinzen/speisekarte">Menukaart op speisekarte.de</a>, die kan verouderd zijn.</p></div>`;
+const PRINZ=`<div class="fixd"><p class="when">17.00 tot 19.00 uur · gereserveerd door Jasper</p><h4>Eten bij Brauhaus Zum Prinzen</h4><p>Alter Markt 20–22, midden in de Altstadt. Ongeveer 20 minuten lopen vanaf het hostel, en je zit meteen op Heinzels Wintermärchen.</p><a class="btn" href="https://www.zum-prinzen.com">Website en menukaart</a><p class="fl"><a href="https://www.speisekarte.de/k%C3%B6ln/restaurant/brauhaus_zum_prinzen/speisekarte">Menukaart op speisekarte.de</a>, die kan verouderd zijn.</p></div>`;
 function plan(){
   $('days').innerHTML=DAYS.map(d=>{const it=S.plan.map((p,i)=>({...p,i})).filter(p=>p.d===d).sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));
     const ol=a=>a.length?`<ol>${a.map(p=>`<li><b>${esc(p.t||'–')}</b><span>${esc(p.w)}</span><button class="x" data-pl="${p.i}" aria-label="Verwijder ${esc(p.w)}">×</button></li>`).join('')}</ol>`:'';
-    if(d==='Zaterdag')return `<div class="day"><h3>${d}</h3>${ol(it.filter(p=>p.t&&p.t<'18:00'))}${PRINZ}${ol(it.filter(p=>!p.t||p.t>='18:00'))}</div>`;
+    if(d==='Zaterdag')return `<div class="day"><h3>${d}</h3>${ol(it.filter(p=>p.t&&p.t<'17:00'))}${PRINZ}${ol(it.filter(p=>!p.t||p.t>='17:00'))}</div>`;
     return `<div class="day"><h3>${d}</h3>${it.length?ol(it):'<p class="note">Nog niks gepland.</p>'}</div>`}).join('');
 }
 $('plf').onsubmit=e=>{e.preventDefault();const w=$('plw').value.trim();if(!w)return;S.plan.push({d:$('pld').value,t:$('plt').value,w});$('plw').value='';$('plt').value='';save();plan()};
@@ -419,7 +419,7 @@ plan();
 
 /* podium */
 const G=[['Vrijdag','18 dec · avond',[['19:30','Die Domstädter Big Band','Rockende kerstmuziek met een bigband',1]]],
- ['Zaterdag','19 dec · hele dag',[['11:45','Kerstmuziek van Köln en Kattowitz','Muziek rond de stedenband tussen Keulen en het Poolse Katowice',1],['13:15','Singende Kids','Kinderkoor uit het centrum van Keulen'],['14:30','Paulus Big Band','Jazz uit Köln-Dellbrück'],['16:30','Elli & Tina','Akoestische poprock'],['19:30','art&weise singt','Kerstconcert van een koor. Tegelijk met jullie etentje bij Zum Prinzen.',1]]],
+ ['Zaterdag','19 dec · hele dag',[['11:45','Kerstmuziek van Köln en Kattowitz','Muziek rond de stedenband tussen Keulen en het Poolse Katowice',1],['13:15','Singende Kids','Kinderkoor uit het centrum van Keulen'],['14:30','Paulus Big Band','Jazz uit Köln-Dellbrück'],['16:30','Elli & Tina','Akoestische poprock'],['19:30','art&weise singt','Kerstconcert van een koor. Begint net na jullie etentje, en de Dom is vlakbij Zum Prinzen.',1]]],
  ['Zondag','20 dec · tot vertrek',[['11:30','Kölsche Weihnachtszick','Kerstshow in het Kölsch, het Keulse dialect'],['12:30','Dominika De Silvio','Kerstliedjes met een vleugje R&B en soul'],['14:30','Bigband Bergisch Gladbach','Swing Glöckchen Swing: kerstswing'],['16:30','Julian Pförtner','Kerstliedjes van een singer-songwriter. Misschien nog net voor vertrek.']]]];
 function prg(){
   $('prg').innerHTML=G.map(([d,l,a])=>`<div class="pday"><div class="ph"><h3>${d}</h3><span>${l}</span></div>${a.map(([t,n,x,h])=>{const inP=S.plan.some(p=>p.d===d&&p.t===t&&p.w===n+' (podium Dom)');return `<div class="act"><b>${t}</b><div><p class="an">${n}${h?' <span class="hl">tip van de markt</span>':''}</p><p>${x}</p></div><button type="button" class="add" data-g="${d}|${t}|${n}"${inP?' disabled':''}>${inP?'In planning':'+ Planning'}</button></div>`}).join('')}</div>`).join('');
