@@ -10,6 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kerstmarkt">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preload" as="image" href="splash.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,6 +44,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within
 input,select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep)}
 input[type=checkbox]{min-height:0;width:22px;height:22px;accent-color:var(--gold);flex:none;margin:0}
 
+#splash{position:fixed;inset:0;z-index:50;background:#223b5b;display:grid;place-items:center;cursor:pointer;transition:opacity .6s ease}
+#splash img{width:100%;height:100%;object-fit:contain;display:block}
+#splash.out{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#splash{transition:none}}
 header{background:var(--deep);position:relative;overflow:hidden}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end;max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,40px) max(5vw,16px) 0}
 .hero svg{width:100%;height:auto;display:block}
@@ -156,6 +161,8 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--soft);background:va
 </style>
 </head>
 <body>
+<div id="splash" role="button" tabindex="0" aria-label="Openingsscherm, tik om verder te gaan"><img src="splash.jpg" alt="Reisgids Kerstmarkt Keulen, 18-20 december"></div>
+<script>{const sp=document.getElementById('splash');let done=false;const go=()=>{if(done)return;done=true;sp.classList.add('out');setTimeout(()=>sp.remove(),700)};sp.addEventListener('click',go);sp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go()});const im=sp.querySelector('img');const t=()=>setTimeout(go,2200);if(im.complete)t();else{im.addEventListener('load',t);im.addEventListener('error',go)}setTimeout(go,4000)}</script>
 <header>
 <div class="hero">
   <div>
