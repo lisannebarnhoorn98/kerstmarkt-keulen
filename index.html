@@ -58,6 +58,8 @@ nav{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px sol
 .scroll{overflow-x:auto;display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
 .scroll a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:20px;font-weight:600;font-size:15px}
 .scroll a:hover{background:var(--card)}
+.scroll a.on{background:var(--gold);color:var(--deep)}
+
 
 .markets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:20px}
 .mk{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
@@ -439,6 +441,13 @@ $('pk').onclick=e=>{const i=e.target.dataset.d;if(i!=null){S.pack.splice(i,1);sa
 $('pkf').onsubmit=e=>{e.preventDefault();const v=$('pki').value.trim();if(v){S.pack.push({t:v,on:false});$('pki').value='';save();pk()}};
 pk();
 
+/* active tab */
+{const nav=document.querySelector('nav'),bar=nav.querySelector('.scroll'),links=[...bar.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));let cur=null,tick=false;
+function spy(){tick=false;const y=nav.getBoundingClientRect().bottom+20;let on=null;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)on=links[i]});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)on=links[links.length-1];
+ if(on===cur)return;cur=on;links.forEach(a=>{a.classList.toggle('on',a===on);if(a===on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+ if(on){const r=matchMedia('(prefers-reduced-motion: reduce)').matches;bar.scrollTo({left:on.offsetLeft-bar.clientWidth/2+on.offsetWidth/2,behavior:r?'auto':'smooth'})}}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});addEventListener('resize',spy);spy();}
 /* phrases */
 const P=[['Einen Glühwein, bitte.','Een Glühwein, alstublieft.'],['Zwei Reibekuchen, bitte.','Twee Reibekuchen, alstublieft.'],['Ich möchte den Becher zurückgeben.','Ik wil de mok terugbrengen (statiegeld).'],['Kann ich mit Karte zahlen?','Kan ik pinnen?'],['Was kostet das?','Wat kost dat?'],['Wo ist die nächste Toilette?','Waar is het dichtstbijzijnde toilet?'],['Ohne Alkohol, bitte.','Zonder alcohol, alstublieft.'],['Noch ein Kölsch, bitte.','Nog een Kölsch, graag.'],['Wie komme ich zum Neumarkt?','Hoe kom ik bij de Neumarkt?'],['Frohe Weihnachten!','Fijne kerst!']];
 $('ph').innerHTML=P.map(([d,n])=>`<button data-c="${d}"><b>${d}</b><span>${n}</span></button>`).join('');
