@@ -313,7 +313,7 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--soft);background:va
   </div>
 </div></section>
 
-<footer>Je vinkjes, bingokaart, planning en paklijst worden alleen in deze browser bewaard. Fijn weekend en veel plezier in Keulen!<br><span class="ver">Versie 1.10</span></footer>
+<footer>Je vinkjes, bingokaart, planning en paklijst worden alleen in deze browser bewaard. Fijn weekend en veel plezier in Keulen!<br><span class="ver">Versie 1.11</span></footer>
 
 <script>
 {
@@ -386,14 +386,14 @@ const EXTRA=[
 ];
 const PLACES=[...M,...EXTRA];
 const findPlace=w=>{const s=w.toLowerCase();let best=null,bl=0;for(const p of PLACES)for(const a of p.a){const re=new RegExp('(^|[^a-zà-ÿ])'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-zà-ÿ])');if(re.test(s)&&a.length>bl){best=p;bl=a.length}}return best};
-const hm=t=>t.replace(/^0/,'').replace(':00','');
-const hrsTxt=h=>['Vrijdag','Zaterdag','Zondag'].map(d=>{const v=h[d];return `<span><b>${d.slice(0,2)}</b> ${v===null?'dicht':v===undefined?'onbekend':hm(v[0])+'–'+hm(v[1])}</span>`}).join('');
+const hm=t=>t.replace(':','.');
+const hrsTxt=h=>['Vrijdag','Zaterdag','Zondag'].map(d=>{const v=h[d];return `<span><b>${d.slice(0,2)}</b> ${v===null?'dicht':v===undefined?'onbekend':hm(v[0])+' – '+hm(v[1])+' uur'}</span>`}).join('');
 function openMsg(d,t,w){
   const p=findPlace(w);if(!p||!p.h)return '';
   const v=p.h[d];const nm=p.n.charAt(0).toUpperCase()+p.n.slice(1);
   if(v===null)return p.soft?`Op ${d.toLowerCase()} zijn de winkels in Duitsland meestal dicht, dus ${p.n} ook.`:`${nm} is op ${d.toLowerCase()} dicht.`;
   if(!v||!t)return '';
-  if(t<v[0]||t>=v[1])return p.soft?`${nm} is meestal open van ${v[0]} tot ${v[1]} uur.`:`${nm} is op ${d.toLowerCase()} open van ${v[0]} tot ${v[1]} uur.`;
+  if(t<v[0]||t>=v[1])return p.soft?`${nm} is meestal open van ${hm(v[0])} tot ${hm(v[1])} uur.`:`${nm} is op ${d.toLowerCase()} open van ${hm(v[0])} tot ${hm(v[1])} uur.`;
   return '';
 }
 const sky='<rect width="320" height="150" fill="url(#sky)"/><g fill="#fff4e6"><circle cx="30" cy="20" r="1.4"/><circle cx="120" cy="14" r="1.2"/><circle cx="210" cy="26" r="1.5"/><circle cx="290" cy="16" r="1.2"/></g>';
