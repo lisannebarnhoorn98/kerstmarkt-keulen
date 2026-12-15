@@ -313,7 +313,7 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--soft);background:va
   </div>
 </div></section>
 
-<footer>Je vinkjes, bingokaart, planning en paklijst worden alleen in deze browser bewaard. Fijn weekend en veel plezier in Keulen!<br><span class="ver">Versie 1.9</span></footer>
+<footer>Je vinkjes, bingokaart, planning en paklijst worden alleen in deze browser bewaard. Fijn weekend en veel plezier in Keulen!<br><span class="ver">Versie 1.10</span></footer>
 
 <script>
 {
@@ -439,14 +439,14 @@ $('mk').onchange=e=>{const id=e.target.dataset.m;if(id){S.seen[id]=e.target.chec
 mk();
 
 /* cars */
-const C=[['Auto Jasper','Jasper','± 12.00 à 13.00 uur',['Jan','Sam','Kes','Marienelle'],'oct','',''],['Auto Peter','Bart','± 12.00 à 13.00 uur',['Peter','Carmen','Lisanne'],'ev6','Peter heeft wel een auto, maar geen zin om te rijden. Bart, bedankt!'],['Auto Matthijs','Matthijs','± 15.00 à 16.00 uur',['Ruben','Jamie','Siem','Jochem'],'grey','']];
+const C=[['Auto Jasper','Jasper','± 12.00 à 13.00 uur',['Jan','Sam','Kes','Marienelle'],'oct','',''],['Auto Peter','Bart','± 12.00 à 13.00 uur',['Peter','Carmen','Lisanne'],'ev6','Peter rijdt het eerste stuk, daarna neemt Bart het stuur over.'],['Auto Matthijs','Matthijs','± 15.00 à 16.00 uur',['Ruben','Jamie','Siem','Jochem'],'grey','']];
 const wh=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" fill="#1a1416"/><circle cx="${x}" cy="${y}" r="6.5" fill="#c9c9cc"/><circle cx="${x}" cy="${y}" r="2" fill="#1a1416"/>`;
 const CARS={
  oct:`<path d="M6 62V50q2-8 14-10l38-6 24-16q6-3 16-3h30q12 0 20 6l20 14 18 4q8 2 8 10v13z" fill="#f4f1ec"/><path d="M6 56h188v6H6z" fill="#d9d6d0"/><path d="M68 34l18-13q4-2 10-2h12v15zM114 19h14q10 0 16 5l12 10h-42z" fill="#2c2f36"/><path d="M8 46h10v4H8z" fill="#f6c453"/><path d="M186 44h8v5h-8z" fill="#d6283e"/>${wh(48,64)}${wh(154,64)}`,
  ev6:`<path d="M6 60V48q2-8 14-10l40-6 22-16q6-4 16-4h34q14 0 26 10l22 16q14 2 14 10v12z" fill="#f4f1ec"/><path d="M6 52h188v8H6z" fill="#2c2f36"/><path d="M68 32l18-14q4-2 10-2h14v16zM116 16h14q12 0 22 8l10 8h-46z" fill="#2c2f36"/><path d="M8 44h14v3H8z" fill="#bfe3f2"/><path d="M170 42h24v3h-24z" fill="#d6283e"/>${wh(48,62)}${wh(154,62)}`,
  grey:`<path d="M10 62V48q2-8 14-10l34-6 20-16q4-2 10-2h62q10 0 14 8l10 16q14 2 14 10v14z" fill="#9a9ca3"/><path d="M10 56h178v6H10z" fill="#7e8087"/><path d="M66 32l16-13q3-2 8-2h22v15zM116 17h30q6 0 9 5l6 10h-45z" fill="#2c2f36"/><path d="M12 44h10v4H12z" fill="#f6c453"/><path d="M180 42h8v6h-8z" fill="#d6283e"/>${wh(50,64)}${wh(152,64)}`
 };
-$('cars').innerHTML=C.map(([n,d,t,p,c,j])=>`<div class="car"><svg viewBox="0 0 200 80" aria-hidden="true">${CARS[c]}</svg><h3>${n}</h3><p class="when">Vertrek ${t}</p><ul><li><b>${d}</b> <span class="drv">chauffeur</span></li>${p.map(x=>x==='Peter'?`<li>Peter <span class="own">eigenaar, rijdt liever niet</span></li>`:`<li>${x}</li>`).join('')}</ul><p class="note">${p.length+1} personen</p>${j?`<p class="joke">${j}</p>`:''}</div>`).join('');
+$('cars').innerHTML=C.map(([n,d,t,p,c,j])=>`<div class="car"><svg viewBox="0 0 200 80" aria-hidden="true">${CARS[c]}</svg><h3>${n}</h3><p class="when">Vertrek ${t}</p><ul><li><b>${d}</b> <span class="drv">chauffeur</span></li>${p.map(x=>x==='Peter'?`<li>Peter <span class="drv">chauffeur</span> <span class="own">eigenaar, rijdt het eerste stuk</span></li>`:`<li>${x}</li>`).join('')}</ul><p class="note">${p.length+1} personen</p>${j?`<p class="joke">${j}</p>`:''}</div>`).join('');
 
 /* bingo */
 const MUST=['Bakvis','Bratwurst','Warme choco (met Baileys 😉)','Aperol Spritz'];
