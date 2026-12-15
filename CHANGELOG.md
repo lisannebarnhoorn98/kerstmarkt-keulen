@@ -4,6 +4,7 @@ Bij elke nieuwe versie gaat het nummer omhoog op twee plekken: onderaan `index.h
 
 | Versie | Datum | Wat is er veranderd |
 |---|---|---|
+| 1.9 | 15 december 2026 | Zes kerstmarkten erbij (o.a. Heavenue, Vringsadvent, Santas Weihnachtsmarkt), openingstijden per markt met waarschuwing in de planning, Google Maps-links, eigen bingokaart per persoon, datumkiezer weg, vertrektijd auto Matthijs |
 | 1.8 | 14 december 2026 | Versienummer onderaan de app |
 | 1.7 | 14 december 2026 | Openingsscherm past nu ook op desktop |
 | 1.6 | 14 december 2026 | Openingsscherm met de reisgids-poster (18-20 december) |
