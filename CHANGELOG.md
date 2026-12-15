@@ -4,6 +4,7 @@ Bij elke nieuwe versie gaat het nummer omhoog op twee plekken: onderaan `index.h
 
 | Versie | Datum | Wat is er veranderd |
 |---|---|---|
+| 1.12 | 15 december 2026 | Bingo met opdrachten, een jokervakje en 3 wissels per kaart |
 | 1.11 | 15 december 2026 | Openingstijden duidelijker, zoals 11.00 – 21.00 uur |
 | 1.10 | 15 december 2026 | Peter rijdt het eerste stuk van auto Peter |
 | 1.9 | 15 december 2026 | Zes kerstmarkten erbij (o.a. Heavenue, Vringsadvent, Santas Weihnachtsmarkt), openingstijden per markt met waarschuwing in de planning, Google Maps-links, eigen bingokaart per persoon, datumkiezer weg, vertrektijd auto Matthijs |
