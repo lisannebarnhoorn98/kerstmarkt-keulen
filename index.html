@@ -319,7 +319,7 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--soft);background:va
   </div>
 </div></section>
 
-<footer>Je vinkjes, bingokaart, planning en paklijst worden alleen in deze browser bewaard. Fijn weekend en veel plezier in Keulen!<br><span class="ver">Versie 1.12</span></footer>
+<footer>Je vinkjes, bingokaart, planning en paklijst worden alleen in deze browser bewaard. Fijn weekend en veel plezier in Keulen!<br><span class="ver">Versie 1.13</span></footer>
 
 <script>
 {
@@ -456,13 +456,13 @@ $('cars').innerHTML=C.map(([n,d,t,p,c,j])=>`<div class="car"><svg viewBox="0 0 2
 
 /* bingo */
 const FOOD=['Bakvis','Bratwurst','Warme choco (met Baileys 😉)','Aperol Spritz','Glühwein','Reibekuchen','Gebrannte Mandeln','Kölsch','Flammkuchen','Champignons met knoflooksaus','Lebkuchenhart','Eierpunsch','Crêpe met Nutella','Chocoladefruit','Kartoffelspirale','Kinderpunsch','Flammlachs','Feuerzangenbowle','Glühbier','Chocoladebratwurst','Grünkohl met Pinkel','Spätzle','Kölner Dom-wafel','Zimtschnecke','Currywurst','Fischbrötchen','Gepofte kastanjes','Hete cocktail','Warme choco zonder alcohol','Alcoholvrije Glühwein'];
-const TASK=['Foto met Sinterklaas','Glühweinmok mee naar huis','Iets kopen bij de dm','Schaatsen op de Heumarkt','„Prost!” zeggen tegen een Duitser','Rondje in het reuzenrad','Groepsfoto voor de Dom','Een engel spotten op de Neumarkt','Kölsch bestellen in het Duits','Meezingen bij het podium','Eisstockschießen','Bierviltje op je Kölsch leggen','Iemand uit de groep trakteren','Drie markten op één dag','Door de Hahnentor lopen','Selfie met de Kranhäuser'];
+const TASK=['Foto met Sinterklaas','Glühweinmok mee naar huis','Iets kopen bij de dm','Schaatsen op de Heumarkt','„Prost!” zeggen tegen een Duitser','Rondje in het reuzenrad','Groepsfoto voor de Dom','Een engel spotten op de Neumarkt','Kölsch bestellen in het Duits','Meezingen bij het podium','Eisstockschießen','Bierviltje op je Kölsch leggen','Iemand uit de groep trakteren','Drie markten op één dag','Door de Hahnentor lopen','Selfie met de Kranhäuser','Kerstmuts dragen','Proosten met de hele groep','Souvenir met de Dom erop kopen','Heinzelmännchen-postzegel kopen','De Wimmeltasse vinden op de Dom-markt','„Frohe Weihnachten!” wensen aan een Duitser','Kaarsje aansteken in de Dom','Langs de Rijn lopen'];
 const JOKER='Joker: je bent in Keulen!';
 const isTask=x=>TASK.includes(x);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const newCard=()=>{const c=shuffle([...shuffle(FOOD).slice(0,9),...shuffle(TASK).slice(0,6)]);c.splice(5,0,JOKER);return c};
+const newCard=()=>{const c=shuffle([...shuffle(FOOD).slice(0,7),...shuffle(TASK).slice(0,8)]);c.splice(5,0,JOKER);return c};
 S.got=S.got||{};
-if(S.cardV!==2){if(Array.isArray(S.bingo))S.bingo.forEach((v,i)=>{if(v&&FOOD[i])S.got[FOOD[i]]=true});delete S.bingo;S.card=newCard();S.swaps=3;S.cardV=2;save()}
+if(S.cardV!==3){if(Array.isArray(S.bingo))S.bingo.forEach((v,i)=>{if(v&&FOOD[i])S.got[FOOD[i]]=true});delete S.bingo;S.card=newCard();S.swaps=3;S.cardV=3;save()}
 const L=[];for(let i=0;i<4;i++){L.push([0,1,2,3].map(j=>i*4+j));L.push([0,1,2,3].map(j=>j*4+i))}L.push([0,5,10,15],[3,6,9,12]);
 let undo=null,swapMode=false;
 const has=x=>x===JOKER||!!S.got[x];
