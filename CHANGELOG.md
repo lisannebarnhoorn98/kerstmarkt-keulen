@@ -4,6 +4,7 @@ Bij elke nieuwe versie gaat het nummer omhoog op twee plekken: onderaan `index.h
 
 | Versie | Datum | Wat is er veranderd |
 |---|---|---|
+| 1.14 | 15 december 2026 | Bingo: (Alcoholvrije) Glühwein en Warme choco (evt. met Baileys 😉) als één vakje |
 | 1.13 | 15 december 2026 | Bingo: meer opdrachten (8 per kaart, 24 om uit te kiezen) en minder lekkers (7 per kaart) |
 | 1.12 | 15 december 2026 | Bingo met opdrachten, een jokervakje en 3 wissels per kaart |
 | 1.11 | 15 december 2026 | Openingstijden duidelijker, zoals 11.00 – 21.00 uur |
