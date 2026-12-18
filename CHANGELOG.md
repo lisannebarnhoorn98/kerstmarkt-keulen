@@ -1,6 +1,6 @@
 # Versies
 
-Bij elke nieuwe versie gaat het nummer omhoog op twee plekken: onderaan `index.html` (de footer) en in `sw.js` (`CACHE`). Zo krijgt iedereen die de app al heeft de nieuwe versie.
+Bij elke nieuwe versie gaat het nummer omhoog op drie plekken: onderaan `index.html` (de footer), in `sw.js` (`CACHE`) en in het vakje „Nieuw” bovenin `index.html` (de kop én `NV` in het script). Zet in dat vakje ook wat er in de nieuwe versie veranderd is. Zo krijgt iedereen die de app al heeft de nieuwe versie.
 
 | Versie | Datum | Wat is er veranderd |
 |---|---|---|
