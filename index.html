@@ -59,6 +59,14 @@ header{background:var(--deep);position:relative;overflow:hidden}
 .trip label{font-size:14px;color:var(--soft)}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero>div{order:2}}
 
+.news{max-width:1240px;margin:0 auto;padding:16px max(5vw,16px) 0}
+.news>div{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:14px 16px;position:relative}
+.news .tag{display:inline-block;background:var(--gold);color:var(--deep);font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.news h3{display:inline;margin:0 0 0 8px;font-size:1rem}
+.news ul{margin:10px 0 0;padding-left:20px;line-height:1.5}
+.news button{position:absolute;top:10px;right:10px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.news button:hover{border-color:var(--gold);color:var(--gold)}
+.news.hide{display:none}
 nav{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid var(--line)}
 .scroll{overflow-x:auto;display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
 .scroll a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:20px;font-weight:600;font-size:15px}
@@ -244,6 +252,17 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--soft);background:va
   <a href="#autos">Auto's</a><a href="#markten">Markten</a><a href="#bingo">Bingo</a><a href="#podium">Podium</a><a href="#planning">Planning</a><a href="#paklijst">Paklijst</a><a href="#duits">Duits</a><a href="#praktisch">Praktisch</a>
 </div></nav>
 
+<div class="news" id="news"><div>
+  <span class="tag">Nieuw</span><h3>in versie 1.16</h3>
+  <button type="button" id="newsx" aria-label="Melding sluiten">Gezien</button>
+  <ul>
+    <li>Bingo: de vakjes zijn gekozen door de groep, met nieuwe opdrachten zoals <b>Een gek dansje doen</b> en <b>Foto op de Sinterklaasmarkt</b>.</li>
+    <li>Bingo: (Alcoholvrije) Glühwein en warme choco (evt. met Baileys 😉) zijn nu elk één vakje.</li>
+    <li>Bingo: elke kaart heeft opdrachten, een joker en 3 wissels voor wat je niet lust.</li>
+    <li>Paklijst: handdoek kan eraf, die huur je bij het hostel.</li>
+  </ul>
+</div></div>
+
 <section class="band" id="autos"><div class="wrap">
   <h2>Autoindeling</h2>
   <p class="muted">Het voorstel, met veertien mensen in drie auto's.</p>
@@ -319,7 +338,7 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--soft);background:va
   </div>
 </div></section>
 
-<footer>Je vinkjes, bingokaart, planning en paklijst worden alleen in deze browser bewaard. Fijn weekend en veel plezier in Keulen!<br><span class="ver">Versie 1.15</span></footer>
+<footer>Je vinkjes, bingokaart, planning en paklijst worden alleen in deze browser bewaard. Fijn weekend en veel plezier in Keulen!<br><span class="ver">Versie 1.16</span></footer>
 
 <script>
 {
@@ -329,8 +348,8 @@ let S={};
 try{S=JSON.parse(localStorage.getItem('kmk')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('kmk',JSON.stringify(S))}catch(e){}};
 S.seen=S.seen||{};
-S.pack=S.pack||['ID-kaart of paspoort','Warme jas','Muts, sjaal en handschoenen','Warme sokken','Goede wandelschoenen','Contant geld','Powerbank en oplader','Handdoek','Toilettas','Eventueel medicijnen'].map(t=>({t,on:false}));
-{const drop=['Zorgpas (EHIC)','Hangslot voor je kluisje','Treinkaartje of reisgegevens'],ren={'Handdoek (huren bij hostel kan ook)':'Handdoek','Medicijnen':'Eventueel medicijnen'};S.pack=S.pack.filter(x=>!drop.includes(x.t)).map(x=>ren[x.t]?{...x,t:ren[x.t]}:x)}
+S.pack=S.pack||['ID-kaart of paspoort','Warme jas','Muts, sjaal en handschoenen','Warme sokken','Goede wandelschoenen','Contant geld','Powerbank en oplader','Toilettas','Eventueel medicijnen'].map(t=>({t,on:false}));
+{const drop=['Zorgpas (EHIC)','Hangslot voor je kluisje','Treinkaartje of reisgegevens','Handdoek','Handdoek (huren bij hostel kan ook)'],ren={'Handdoek (huren bij hostel kan ook)':'Handdoek','Medicijnen':'Eventueel medicijnen'};S.pack=S.pack.filter(x=>!drop.includes(x.t)).map(x=>ren[x.t]?{...x,t:ren[x.t]}:x);save()}
 
 /* countdown */
 function cd(){
@@ -472,6 +491,7 @@ if(S.cardV!==3){if(Array.isArray(S.bingo))S.bingo.forEach((v,i)=>{if(v&&FOOD[i])
  if(Array.isArray(S.card)&&S.card.some(x=>!ok(x))){const OLDT=['Foto met Sinterklaas','Selfie met de Kranhäuser','Heinzelmännchen-postzegel kopen'];
   for(let i=0;i<S.card.length;i++){const x=S.card[i];if(ok(x))continue;const pool=(OLDT.includes(x)?TASK:FOOD).filter(y=>!S.card.includes(y));S.card[i]=pool[Math.floor(Math.random()*pool.length)];ch=true}}
  if(ch)save()}
+{const NV='1.16';const n=$('news');if(S.seenNews===NV)n.classList.add('hide');$('newsx').onclick=()=>{S.seenNews=NV;save();n.classList.add('hide')}}
 const L=[];for(let i=0;i<4;i++){L.push([0,1,2,3].map(j=>i*4+j));L.push([0,1,2,3].map(j=>j*4+i))}L.push([0,5,10,15],[3,6,9,12]);
 let undo=null,swapMode=false;
 const has=x=>x===JOKER||!!S.got[x];

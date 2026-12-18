@@ -4,6 +4,7 @@ Bij elke nieuwe versie gaat het nummer omhoog op twee plekken: onderaan `index.h
 
 | Versie | Datum | Wat is er veranderd |
 |---|---|---|
+| 1.16 | 18 december 2026 | Vakje „Nieuw” bovenin met de laatste aanpassingen; handdoek van de paklijst |
 | 1.15 | 17 december 2026 | Bingo: vakjes aangepast naar de keuze van de groep (minder lekkers, opdrachten „Foto op de Sinterklaasmarkt” en „Een gek dansje doen” erbij) |
 | 1.14 | 15 december 2026 | Bingo: (Alcoholvrije) Glühwein en Warme choco (evt. met Baileys 😉) als één vakje |
 | 1.13 | 15 december 2026 | Bingo: meer opdrachten (8 per kaart, 24 om uit te kiezen) en minder lekkers (7 per kaart) |
